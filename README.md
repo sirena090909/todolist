@@ -1,69 +1,80 @@
-# To-Do List with API Integration
+Список задач с интеграцией API (To-Do List)
 
-A to-do list web app. You can add, edit, complete and delete tasks, filter them, and see a progress bar. Tasks can also be loaded from, and sent to, a public API.
+Веб-приложение для управления списком задач. Позволяет добавлять, редактировать, отмечать как выполненные и удалять задачи, фильтровать их и отслеживать прогресс с помощью индикатора выполнения.
 
-**Author:** Sirena Mansurova, SCA 25C
-**Live demo:** [add your link here]
+Задачи также можно загружать из публичного API и отправлять в него.
 
-## Features
+Автор: Sirena Mansurova, SCA 25C
+Демо-версия: [добавьте ссылку на проект]
 
-- Add a task (the new task is also sent to the API with a `POST` request)
-- **Load todos from API**: loads 10 sample tasks with a `GET` request
-- Mark tasks as done with a checkbox
-- Edit a task title in place: double-click or press **Edit**, then Enter to save or Esc to cancel
-- Delete a task
-- Filter tasks: **All**, **Active**, **Done**, with a counter on each tab
-- Progress bar and a "done" percentage
-- **Clear completed** removes all finished tasks after a confirmation
-- The list is saved in the browser and restored after a reload
-- Light and dark theme, remembered between visits
-- Works on desktop and mobile
+Возможности
 
-## The 5 added JavaScript functions
+* Добавление новой задачи (новая задача также отправляется в API с помощью POST-запроса).
+* Загрузка задач из API: загружает 10 примеров задач с помощью GET-запроса.
+* Отметка выполненных задач с помощью флажка (checkbox).
+* Редактирование названия задачи прямо в списке: двойной щелчок или нажатие кнопки Edit. Нажмите Enter для сохранения или Esc для отмены.
+* Удаление задач.
+* Фильтрация задач: Все (All), Активные (Active), Выполненные (Done). На каждой вкладке отображается количество задач.
+* Индикатор прогресса и процент выполненных задач.
+* Очистка выполненных задач: удаляет все завершённые задачи после подтверждения.
+* Сохранение списка в браузере и восстановление данных после перезагрузки страницы.
+* Светлая и тёмная темы оформления, которые сохраняются между посещениями.
+* Адаптация для компьютеров и мобильных устройств.
 
-| Function | What it does |
-| --- | --- |
-| `saveTodos()` / `restoreTodos()` | Save the list to `localStorage` and restore it on start |
-| `filterTodos()` | Shows all, active or done tasks |
-| `editTodo()` | Edits a task title in place |
-| `deleteTodo()` | Deletes one task |
-| `clearCompleted()` | Removes all completed tasks |
+5 добавленных функций JavaScript
 
-## Technologies
+Функция	Назначение
+saveTodos() / restoreTodos()	Сохраняют список задач в localStorage и восстанавливают его при запуске.
+filterTodos()	Фильтрует задачи: все, активные или выполненные.
+editTodo()	Позволяет редактировать название задачи прямо в списке.
+deleteTodo()	Удаляет одну задачу.
+clearCompleted()	Удаляет все выполненные задачи.
 
-- HTML5, CSS3, JavaScript (no frameworks, no build step)
-- `fetch()` with `GET` and `POST`
-- `localStorage` for tasks and theme
-- Google Fonts: Fraunces and DM Sans
+Используемые технологии
 
-## API
+* HTML5, CSS3, JavaScript (без фреймворков и дополнительных инструментов сборки).
+* fetch() для отправки GET- и POST-запросов.
+* localStorage для сохранения задач и выбранной темы оформления.
+* Google Fonts: Fraunces и DM Sans.
 
-[JSONPlaceholder](https://jsonplaceholder.typicode.com/) is a free practice API.
+API
 
-```
-GET  https://jsonplaceholder.typicode.com/todos?_limit=10
-POST https://jsonplaceholder.typicode.com/todos
-     body: { "title": "...", "completed": false, "userId": 1 }
-```
+JSONPlaceholder — бесплатный тестовый API, предназначенный для практики и обучения.
 
-JSONPlaceholder does not really store new data: it only answers as if it did. That is why the list is kept in `localStorage`, and each task gets its own local id (`uid`).
+GET-запрос:
 
-## Project structure
+https://jsonplaceholder.typicode.com/todos?_limit=10
 
-```
-index.html   page structure
-style.css    design, themes, responsive layout
-script.js    API requests, list logic and all functions
-README.md    this file
-```
+POST-запрос:
 
-## How to run
+https://jsonplaceholder.typicode.com/todos
 
-1. Download or clone the project.
-2. Open `index.html` in a browser. No server or installation is needed.
-3. An internet connection is required for the API and fonts.
+Тело запроса:
 
-## Notes
+{
+  "title": "...",
+  "completed": false,
+  "userId": 1
+}
 
-- Tasks and theme are stored only in your browser, so they are not shared between devices.
-- Titles of tasks loaded from the API are replaced with readable English titles.
+JSONPlaceholder фактически не сохраняет новые данные на сервере. Он только возвращает ответ, имитирующий успешное добавление задачи.
+
+Поэтому список задач хранится в localStorage, а каждой задаче присваивается собственный локальный идентификатор (uid).
+
+Структура проекта
+
+index.html   структура страницы
+style.css    оформление, темы и адаптация под разные устройства
+script.js    API-запросы, логика списка и все функции
+README.md    описание проекта
+
+Как запустить проект
+
+1. Скачайте или клонируйте проект.
+2. Откройте файл index.html в браузере. Сервер и установка дополнительных программ не требуются.
+3. Для работы API и загрузки шрифтов необходимо подключение к интернету.
+
+Дополнительная информация
+
+* Задачи и выбранная тема оформления сохраняются только в браузере пользователя. Поэтому они не синхронизируются между разными устройствами.
+* Названия задач, загруженных из API, заменяются на более понятные названия на английском языке.
