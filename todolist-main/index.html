@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Todo List with API</title>
+  <script>
+    try {
+      var t = localStorage.getItem("todo:theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <h1>Todo List (API Integration)</h1>
+      <button id="theme-btn" class="btn btn-ghost" type="button">Dark mode</button>
+    </header>
+
+    <form id="add-form" class="add-row" autocomplete="off">
+      <input type="text" id="new-todo-input" placeholder="Enter todo title in English" aria-label="New todo">
+      <button id="add-btn" class="btn btn-primary" type="submit">Add</button>
+    </form>
+
+    <div class="progress" aria-hidden="true"><div id="progress-bar" class="progress-bar"></div></div>
+    <p id="status" class="status" aria-live="polite"></p>
+    <p id="error" class="error" role="alert"></p>
+
+    <div class="tabs" role="group" aria-label="Filter todos">
+      <button class="btn tab" type="button" data-filter="all" aria-pressed="true">All <span id="count-all">0</span></button>
+      <button class="btn tab" type="button" data-filter="active" aria-pressed="false">Active <span id="count-active">0</span></button>
+      <button class="btn tab" type="button" data-filter="done" aria-pressed="false">Done <span id="count-done">0</span></button>
+    </div>
+
+    <ul id="todo-list" class="todo-list"></ul>
+
+    <div class="footer-row">
+      <button id="load-btn" class="btn" type="button">Load todos from API</button>
+      <button id="clear-btn" class="btn btn-danger" type="button">Clear completed</button>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
